@@ -9,18 +9,18 @@
 <meta name="description" content="ابحث بالرقم الأكاديمي لعرض اللجنة والقاعة ورقم المقعد ورمز الحضور لامتحان IT Essentials — قسم تكنولوجيا المعلومات.">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/plex-la-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="plex-la-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="masthead">
   <div class="logos" aria-label="شعارات الجامعة والكلية والقسم">
-    <span class="logo-cell"><img src="assets/img/university.png" width="210" height="210" alt="جامعة برج العرب التكنولوجية" decoding="async"></span>
-    <span class="logo-cell"><img src="assets/img/faculty.png" width="211" height="210" alt="كلية تكنولوجيا الصناعة والطاقة" decoding="async"></span>
-    <span class="logo-cell"><img src="assets/img/department.png" width="190" height="210" alt="قسم تكنولوجيا المعلومات" decoding="async"></span>
+    <span class="logo-cell"><img src="university.png" width="210" height="210" alt="جامعة برج العرب التكنولوجية" decoding="async"></span>
+    <span class="logo-cell"><img src="faculty.png" width="211" height="210" alt="كلية تكنولوجيا الصناعة والطاقة" decoding="async"></span>
+    <span class="logo-cell"><img src="department.png" width="190" height="210" alt="قسم تكنولوجيا المعلومات" decoding="async"></span>
   </div>
 
   <div class="institution">
@@ -45,9 +45,9 @@
       <div class="field" id="field">
         <input id="academic" name="academic" type="text" dir="ltr" inputmode="numeric"
                autocomplete="off" spellcheck="false" maxlength="12" enterkeyhint="search"
-               placeholder="2620001" aria-describedby="hint">
+               placeholder="الرقم الأكاديمي" aria-describedby="hint">
       </div>
-      <p class="hint" id="hint">اكتب رقمك الأكاديمي لعرض بطاقتك. مثال: 2620001</p>
+      <p class="hint" id="hint">اكتب رقمك الأكاديمي لعرض بطاقتك.</p>
       <button class="btn" type="submit" id="submit">
         <span class="btn-label">بحث</span>
         <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20 20"/></svg>
@@ -140,8 +140,8 @@
   </div>
 </template>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/qrcode.min.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="data.js"></script>
+<script src="qrcode.min.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

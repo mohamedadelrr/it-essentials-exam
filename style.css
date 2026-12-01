@@ -5,25 +5,25 @@
 
 @font-face{
   font-family:'Plex';
-  src:url('../fonts/plex-ar-400.woff2') format('woff2');
+  src:url('plex-ar-400.woff2') format('woff2');
   font-weight:400;font-style:normal;font-display:swap;
   unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E;
 }
 @font-face{
   font-family:'Plex';
-  src:url('../fonts/plex-ar-600.woff2') format('woff2');
+  src:url('plex-ar-600.woff2') format('woff2');
   font-weight:600;font-style:normal;font-display:swap;
   unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E;
 }
 @font-face{
   font-family:'Plex';
-  src:url('../fonts/plex-la-400.woff2') format('woff2');
+  src:url('plex-la-400.woff2') format('woff2');
   font-weight:400;font-style:normal;font-display:swap;
   unicode-range:U+0000-00FF,U+2010-2011,U+2013-2014,U+2018-201D,U+2026,U+00B7;
 }
 @font-face{
   font-family:'Plex';
-  src:url('../fonts/plex-la-600.woff2') format('woff2');
+  src:url('plex-la-600.woff2') format('woff2');
   font-weight:600;font-style:normal;font-display:swap;
   unicode-range:U+0000-00FF,U+2010-2011,U+2013-2014,U+2018-201D,U+2026,U+00B7;
 }
@@ -198,7 +198,7 @@ main{
   -webkit-appearance:none;
   appearance:none;
 }
-.field input::placeholder{color:#B8BFC3;font-weight:400;letter-spacing:.1em}
+.field input::placeholder{color:#B8BFC3;font-weight:400;letter-spacing:normal;font-size:17px}
 
 .hint{
   margin:9px 2px 0;

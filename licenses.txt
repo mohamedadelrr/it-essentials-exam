@@ -22,3 +22,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 The word "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+
+
+IBM Plex Sans Arabic — https://github.com/IBM/plex
+Self-hosted subsets in assets/fonts/ (woff2, Arabic and Latin ranges,
+weights 400 and 600, subset to the characters used by this page).
+
+Copyright (c) 2017 IBM Corp. Licensed under the SIL Open Font License, Version 1.1.
+Full license text: https://scripts.sil.org/OFL

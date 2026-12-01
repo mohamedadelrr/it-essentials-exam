@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "js" / "data.js"
+OUT = ROOT / "data.js"
 
 
 def main() -> int:

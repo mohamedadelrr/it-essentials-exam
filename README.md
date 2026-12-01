@@ -8,14 +8,14 @@ Static site. Plain HTML, CSS and JS — no build step, no CDN, no framework.
 
 ```
 index.html
-assets/
-  css/style.css
-  js/data.js          ← generated from the student sheet
-  js/app.js
-  js/qrcode.min.js    ← vendored, MIT (Kazuhiko Arase, v1.4.4)
-  fonts/*.woff2       ← IBM Plex Sans Arabic subsets, OFL, self-hosted
-  img/                ← university / faculty / department logos, favicon
-licenses/
+style.css
+app.js            ← search, card rendering, QR
+data.js           ← generated from the student sheet
+qrcode.min.js     ← vendored, MIT (Kazuhiko Arase, v1.4.4)
+plex-*.woff2      ← IBM Plex Sans Arabic subsets, OFL, self-hosted
+university.png  faculty.png  department.png  favicon.svg
+robots.txt        ← no crawling; the page also carries a noindex meta tag
+licenses.txt
 scripts/build-data.py
 ```
 
@@ -33,17 +33,6 @@ Then http://localhost:8000
 Opening `index.html` straight from disk works too, but Chrome blocks the
 self-hosted fonts over `file://` (CORS), so it falls back to system fonts.
 Everything else — data, search, QR — works offline either way.
-
-## Publish on GitHub Pages
-
-1. Create a new repository (public, or private with Pages enabled).
-2. Push the contents of this folder to the default branch, so `index.html`
-   sits at the repository root.
-3. Repo → Settings → Pages → Source: *Deploy from a branch* → Branch `main`,
-   folder `/ (root)` → Save.
-4. Wait for the build, then open `https://<user>.github.io/<repo>/`.
-
-All asset paths are relative, so a project site under `/<repo>/` works as-is.
 
 ## Updating the data
 
@@ -65,7 +54,8 @@ Each QR contains exactly:
 <academic number>|<committee>
 ```
 
-Examples: `2620001|101`, `2520694|واحة 1`
+For example `1234567|101`, or `1234567|واحة 1` for a committee with an Arabic
+name (1234567 is a placeholder, not a real student).
 
 - Plain UTF-8 bytes, no padding, no spaces around the pipe.
 - Committee is the committee label from the sheet, which can be Arabic
@@ -78,15 +68,18 @@ Examples: `2620001|101`, `2520694|واحة 1`
 
 - Student search accepts Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) and Latin digits;
   spaces and dashes are ignored.
-- Deep link: `?id=2620001` opens the page with that card already shown, which
-  is handy for sharing a link or testing.
+- Deep link: `?id=<academic number>` opens the page with that card already
+  shown, which is handy for sharing a link or testing.
 - The card has a print stylesheet — the "طباعة البطاقة" button prints the card
-  without the form or the footer.
-- Fonts and QR library are self-hosted, so the page works on a weak connection
-  and needs no external requests.
+  on A4 without the form or the footer.
+- Fonts and the QR library are self-hosted, so the page works on a weak
+  connection and needs no external requests.
+- The page is `noindex` and `robots.txt` disallows crawling: it is shared by
+  link, not published to search engines.
 
 ## Licenses
 
-- `assets/js/qrcode.min.js` — qrcode-generator, MIT. See `licenses/`.
-- `assets/fonts/*` — IBM Plex Sans Arabic, SIL Open Font License 1.1.
-  See `licenses/`.
+- `qrcode.min.js` — qrcode-generator, MIT.
+- `plex-*.woff2` — IBM Plex Sans Arabic, SIL Open Font License 1.1.
+
+See `licenses.txt`.
