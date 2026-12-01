@@ -43,7 +43,7 @@ The page calls it as `GET <endpoint>?api=student&acn=<academic number>` and expe
 one student. These shapes are all accepted:
 
 ```json
-{ "found": true, "student": { "acn": "2620001", "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } }
+{ "found": true, "student": { "acn": "1234567", "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } }
 { "data": { "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } }
 [ { "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } ]
 ```
@@ -65,8 +65,8 @@ JSONP on a transport error, and the endpoint must then answer a `callback` param
 Exactly `<academic number>|<committee>`, UTF-8:
 
 ```
-2620001|101
-2620001|واحة 1
+1234567|101
+1234567|واحة 1
 ```
 
 The committee may be Arabic; `app.js` forces the QR library to encode UTF-8 so Arabic
