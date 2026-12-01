@@ -33,17 +33,17 @@ Set one value at the top of `app.js`:
 
 ```js
 var CONFIG = {
-  endpoint: '',        // <- the Apps Script web-app URL
+  endpoint: 'https://script.google.com/macros/s/.../exec',  // the Apps Script web-app URL
   transport: 'fetch',  // 'fetch' normally; 'jsonp' only if CORS cannot be enabled
   timeoutMs: 12000
 };
 ```
 
-The page calls it as `GET <endpoint>?id=<academic number>` and expects JSON for one
-student. These shapes are all accepted:
+The page calls it as `GET <endpoint>?api=student&acn=<academic number>` and expects JSON for
+one student. These shapes are all accepted:
 
 ```json
-{ "found": true, "student": { "id": "2620001", "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } }
+{ "found": true, "student": { "acn": "2620001", "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } }
 { "data": { "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } }
 [ { "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } ]
 ```
@@ -53,8 +53,8 @@ A non-2xx status or a timeout renders the error panel with a retry button. Arabi
 (`الاسم`, `اللجنة`, `القاعة`, `المقعد`) are also read, in case the sheet columns come back
 that way.
 
-For testing without touching `app.js`, pass the endpoint in the URL:
-`index.html?api=https://script.google.com/.../exec&id=1234567`.
+For testing without touching `app.js`, pass another endpoint in the URL:
+`index.html?endpoint=https://script.google.com/.../exec&id=1234567`.
 
 If the endpoint cannot send CORS headers, either deploy the Apps Script with
 `Access-Control-Allow-Origin: *` or set `transport: 'jsonp'` (the page already falls back to

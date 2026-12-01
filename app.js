@@ -7,12 +7,12 @@
 
   /* ------------------------------------------------------------------
      CONFIG — the only thing that needs filling in.
-     endpoint: the Apps Script web-app URL that answers ?id=<academic number>
+     endpoint: the Apps Script web-app URL; called as ?api=student&acn=<academic number>
      transport: 'fetch' (normal) or 'jsonp' (if the endpoint cannot send
                 CORS headers). fetch falls back to jsonp by itself.
      ------------------------------------------------------------------ */
   var CONFIG = {
-    endpoint: '',
+    endpoint: 'https://script.google.com/macros/s/AKfycbygAyvBpuR8ENlW-lwzWCy2Ab5gUlkwcccrz88SYykomUK49ATlouMS0eQ6Mp2ZYaCKgQ/exec',
     transport: 'fetch',
     timeoutMs: 12000
   };
@@ -116,10 +116,11 @@
 
   function endpointUrl(id) {
     var params = new URLSearchParams(window.location.search);
-    var base = params.get('api') || CONFIG.endpoint;
+    var base = params.get('endpoint') || CONFIG.endpoint;
     if (!base) return '';
     var u = new URL(base, window.location.href);
-    u.searchParams.set('id', id);
+    u.searchParams.set('api', 'student');
+    u.searchParams.set('acn', id);
     return u.toString();
   }
 
@@ -203,7 +204,7 @@
     var committee = cand.committee || cand.Committee || cand.committee_name || cand['اللجنة'] || '';
     var hall = cand.hall || cand.Hall || cand.hall_name || cand['القاعة'] || committee;
     var seat = cand.seat || cand.Seat || cand.seat_no || cand['المقعد'] || 0;
-    var sid = cand.id || cand.academic_id || cand.academicNumber || cand['الرقم الأكاديمي'] || id;
+    var sid = cand.acn || cand.id || cand.academic_id || cand.academicNumber || cand['الرقم الأكاديمي'] || id;
 
     return {
       id: String(sid),
