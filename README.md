@@ -1,85 +1,97 @@
-# IT Essentials — لجان الامتحان
+# IT Essentials — exam committee lookup
 
-Student-facing lookup page for the IT Essentials exam: a student types their
-academic number and gets a card with name, committee, hall, seat and a QR code
-for the door.
+Static page for students of the IT Department, Faculty of Industry and Energy Technology,
+Borg El Arab Technological University: enter an academic number, get your committee, hall,
+seat and an attendance QR code you can print.
 
-Static site. Plain HTML, CSS and JS — no build step, no CDN, no framework.
+The page holds **no student data**. Every search asks the department endpoint for that one
+student and renders only what comes back. There is no roster file in this repository, and
+there must never be one.
 
-```
-index.html
-style.css
-app.js            ← search, card rendering, QR
-data.js           ← generated from the student sheet
-qrcode.min.js     ← vendored, MIT (Kazuhiko Arase, v1.4.4)
-plex-*.woff2      ← IBM Plex Sans Arabic subsets, OFL, self-hosted
-university.png  faculty.png  department.png  favicon.svg
-robots.txt        ← no crawling; the page also carries a noindex meta tag
-licenses.txt
-scripts/build-data.py
-```
-
-## Preview locally
-
-Open a server, not the file directly:
+## Files
 
 ```
-cd it-essentials
-python3 -m http.server 8000
+index.html        markup + templates (card, missing, loading, error)
+style.css         design system, mobile-first, RTL
+app.js            lookup logic, endpoint config, QR rendering
+qrcode.min.js     qrcode-generator (MIT), vendored, no CDN
+robots.txt        disallow all crawlers
+licenses.txt      third-party notices (qrcode-generator, IBM Plex Sans Arabic)
+favicon.svg
+university.png    جامعة برج العرب التكنولوجية
+faculty.png       كلية تكنولوجيا الصناعة والطاقة
+department.png    قسم تكنولوجيا المعلومات
+plex-*.woff2      IBM Plex Sans Arabic / Latin, self-hosted
 ```
 
-Then http://localhost:8000
+No build step, no dependencies to install, no framework. Open `index.html` from a web
+server and it works.
 
-Opening `index.html` straight from disk works too, but Chrome blocks the
-self-hosted fonts over `file://` (CORS), so it falls back to system fonts.
-Everything else — data, search, QR — works offline either way.
+## Endpoint
 
-## Updating the data
+Set one value at the top of `app.js`:
 
-1. Export the sheet to JSON in the same shape as the original export
-   (`course`, `committees[]`, `students[]`).
-2. Rebuild the data file:
-
-```
-python3 scripts/build-data.py path/to/students.json
-```
-
-The script rejects duplicate academic numbers.
-
-## The QR payload
-
-Each QR contains exactly:
-
-```
-<academic number>|<committee>
+```js
+var CONFIG = {
+  endpoint: '',        // <- the Apps Script web-app URL
+  transport: 'fetch',  // 'fetch' normally; 'jsonp' only if CORS cannot be enabled
+  timeoutMs: 12000
+};
 ```
 
-For example `1234567|101`, or `1234567|واحة 1` for a committee with an Arabic
-name (1234567 is a placeholder, not a real student).
+The page calls it as `GET <endpoint>?id=<academic number>` and expects JSON for one
+student. These shapes are all accepted:
 
-- Plain UTF-8 bytes, no padding, no spaces around the pipe.
-- Committee is the committee label from the sheet, which can be Arabic
-  (`واحة 1`) — the proctor app must decode the QR as UTF-8.
-- The proctor app should split on the first `|`: everything before is the
-  academic number, everything after is the committee to compare against the
-  committee the proctor is scanning for.
+```json
+{ "found": true, "student": { "id": "2620001", "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } }
+{ "data": { "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } }
+[ { "name": "...", "committee": "101", "hall": "قاعة 3", "seat": 12 } ]
+```
 
-## Notes
+`found: false`, an empty array, or a body without a `name` all render the "not found" panel.
+A non-2xx status or a timeout renders the error panel with a retry button. Arabic field names
+(`الاسم`, `اللجنة`, `القاعة`, `المقعد`) are also read, in case the sheet columns come back
+that way.
 
-- Student search accepts Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) and Latin digits;
-  spaces and dashes are ignored.
-- Deep link: `?id=<academic number>` opens the page with that card already
-  shown, which is handy for sharing a link or testing.
-- The card has a print stylesheet — the "طباعة البطاقة" button prints the card
-  on A4 without the form or the footer.
-- Fonts and the QR library are self-hosted, so the page works on a weak
-  connection and needs no external requests.
-- The page is `noindex` and `robots.txt` disallows crawling: it is shared by
-  link, not published to search engines.
+For testing without touching `app.js`, pass the endpoint in the URL:
+`index.html?api=https://script.google.com/.../exec&id=1234567`.
 
-## Licenses
+If the endpoint cannot send CORS headers, either deploy the Apps Script with
+`Access-Control-Allow-Origin: *` or set `transport: 'jsonp'` (the page already falls back to
+JSONP on a transport error, and the endpoint must then answer a `callback` parameter).
 
-- `qrcode.min.js` — qrcode-generator, MIT.
-- `plex-*.woff2` — IBM Plex Sans Arabic, SIL Open Font License 1.1.
+## QR payload
 
-See `licenses.txt`.
+Exactly `<academic number>|<committee>`, UTF-8:
+
+```
+2620001|101
+2620001|واحة 1
+```
+
+The committee may be Arabic; `app.js` forces the QR library to encode UTF-8 so Arabic
+survives. The scanner must decode the string as UTF-8 and split on the first `|`.
+
+## Printing
+
+`طباعة البطاقة` calls `window.print()`. The print stylesheet sets `@page { size: A4 }` with
+14 mm margins, keeps the card under 150 mm wide, and hides the form, actions and footer, so
+one student gets one clean A4 page.
+
+## Deploying
+
+The layout is flat on purpose: every file sits at the repository root, so GitHub Pages
+serves the site at the repository root with no path juggling.
+
+1. Push these files to the repository root.
+2. Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
+3. Open the published URL, search a real academic number, and check the QR scans.
+
+The page carries `noindex, nofollow, noarchive` and `robots.txt` disallows everything, so it
+stays out of search results. The URL is still public to anyone who has it: keep the endpoint
+answering one student per request, never a range.
+
+## Placeholder data
+
+`1234567` appears in this README and in test URLs as a shape example only. It is not a
+student.

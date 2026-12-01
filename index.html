@@ -71,10 +71,7 @@
         <rect x="24.9" y="24.9" width="3.6" height="3.6" rx="0.7" fill="currentColor" stroke="none"/>
       </svg>
       <p class="panel-text">بطاقة الطالب تظهر هنا بعد البحث: الاسم، اللجنة، القاعة، رقم المقعد، ورمز الحضور الذي يُمسح عند باب اللجنة.</p>
-      <div class="stats">
-        <div class="stat"><span class="n" id="stat-students">1,145</span><span class="k">طالبًا</span></div>
-        <div class="stat"><span class="n" id="stat-committees">13</span><span class="k">لجنة</span></div>
-      </div>
+      <p class="panel-note">تُجلب البطاقة من قاعدة بيانات القسم لحظة البحث.</p>
     </div>
 
   </section>
@@ -140,7 +137,21 @@
   </div>
 </template>
 
-<script src="data.js"></script>
+<template id="tpl-loading">
+  <div class="panel panel-loading" role="status">
+    <div class="loader" aria-hidden="true"><span></span></div>
+    <p class="panel-text">جارٍ البحث…</p>
+  </div>
+</template>
+
+<template id="tpl-error">
+  <div class="panel panel-warn">
+    <p class="panel-title">تعذّر البحث</p>
+    <p class="panel-text" data-f="text"></p>
+    <button class="retry" type="button" data-f="retry">حاول مرة أخرى</button>
+  </div>
+</template>
+
 <script src="qrcode.min.js"></script>
 <script src="app.js"></script>
 </body>
