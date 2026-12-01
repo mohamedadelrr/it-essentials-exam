@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="color-scheme" content="light">
+<title>لجان امتحان IT Essentials — جامعة برج العرب التكنولوجية</title>
+<meta name="description" content="ابحث بالرقم الأكاديمي لعرض اللجنة والقاعة ورقم المقعد ورمز الحضور لامتحان IT Essentials — قسم تكنولوجيا المعلومات.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-la-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="logos" aria-label="شعارات الجامعة والكلية والقسم">
+    <span class="logo-cell"><img src="assets/img/university.png" width="210" height="210" alt="جامعة برج العرب التكنولوجية" decoding="async"></span>
+    <span class="logo-cell"><img src="assets/img/faculty.png" width="211" height="210" alt="كلية تكنولوجيا الصناعة والطاقة" decoding="async"></span>
+    <span class="logo-cell"><img src="assets/img/department.png" width="190" height="210" alt="قسم تكنولوجيا المعلومات" decoding="async"></span>
+  </div>
+
+  <div class="institution">
+    <p class="l1">جامعة برج العرب التكنولوجية</p>
+    <p class="l2">كلية تكنولوجيا الصناعة والطاقة</p>
+    <p class="l3">قسم تكنولوجيا المعلومات</p>
+  </div>
+
+  <div class="rule"><span></span></div>
+
+  <div class="title">
+    <p class="kicker"><i class="dot"></i>لجان الامتحان</p>
+    <h1>IT Essentials</h1>
+    <p class="sup">تحت إشراف أ.م.د / أسامة النحاس</p>
+  </div>
+</header>
+
+<main>
+  <section class="lookup">
+    <form id="form" novalidate>
+      <label for="academic" class="field-label">الرقم الأكاديمي</label>
+      <div class="field" id="field">
+        <input id="academic" name="academic" type="text" dir="ltr" inputmode="numeric"
+               autocomplete="off" spellcheck="false" maxlength="12" enterkeyhint="search"
+               placeholder="2620001" aria-describedby="hint">
+      </div>
+      <p class="hint" id="hint">اكتب رقمك الأكاديمي لعرض بطاقتك. مثال: 2620001</p>
+      <button class="btn" type="submit" id="submit">
+        <span class="btn-label">بحث</span>
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20 20"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="stage" id="stage" aria-live="polite">
+
+    <div class="panel" id="empty">
+      <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="10" height="10" rx="2"/>
+        <rect x="6.75" y="6.75" width="3.5" height="3.5" rx="0.7" fill="currentColor" stroke="none"/>
+        <rect x="18.5" y="3.5" width="10" height="10" rx="2"/>
+        <rect x="21.75" y="6.75" width="3.5" height="3.5" rx="0.7" fill="currentColor" stroke="none"/>
+        <rect x="3.5" y="18.5" width="10" height="10" rx="2"/>
+        <rect x="6.75" y="21.75" width="3.5" height="3.5" rx="0.7" fill="currentColor" stroke="none"/>
+        <rect x="18.5" y="18.5" width="3.6" height="3.6" rx="0.7" fill="currentColor" stroke="none"/>
+        <rect x="24.9" y="18.5" width="3.6" height="3.6" rx="0.7" fill="currentColor" stroke="none"/>
+        <rect x="18.5" y="24.9" width="3.6" height="3.6" rx="0.7" fill="currentColor" stroke="none"/>
+        <rect x="24.9" y="24.9" width="3.6" height="3.6" rx="0.7" fill="currentColor" stroke="none"/>
+      </svg>
+      <p class="panel-text">بطاقة الطالب تظهر هنا بعد البحث: الاسم، اللجنة، القاعة، رقم المقعد، ورمز الحضور الذي يُمسح عند باب اللجنة.</p>
+      <div class="stats">
+        <div class="stat"><span class="n" id="stat-students">1,145</span><span class="k">طالبًا</span></div>
+        <div class="stat"><span class="n" id="stat-committees">13</span><span class="k">لجنة</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="actions" id="actions" hidden>
+    <button class="link-btn" type="button" id="reset">بحث برقم آخر</button>
+    <button class="link-btn" type="button" id="print">طباعة البطاقة</button>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>قسم تكنولوجيا المعلومات · كلية تكنولوجيا الصناعة والطاقة · جامعة برج العرب التكنولوجية</p>
+</footer>
+
+<template id="tpl-card">
+  <article class="card">
+    <div class="card-main">
+      <div class="card-top">
+        <span class="tag">بطاقة اللجنة</span>
+        <span class="tag-en">IT Essentials</span>
+      </div>
+      <h2 class="name" data-f="name"></h2>
+      <p class="idline">
+        <span class="k">الرقم الأكاديمي</span>
+        <span class="v mono" data-f="id"></span>
+      </p>
+      <div class="grid">
+        <div class="cell">
+          <span class="k">اللجنة</span>
+          <span class="v" data-f="committee"></span>
+        </div>
+        <div class="cell">
+          <span class="k">القاعة</span>
+          <span class="v" data-f="hall"></span>
+        </div>
+        <div class="cell cell-seat">
+          <span class="k">المقعد</span>
+          <span class="v" data-f="seat"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="perf"><span></span></div>
+
+    <div class="card-qr">
+      <div class="qr" id="qrbox">
+        <div class="qr-sweep"></div>
+      </div>
+      <div class="qr-meta">
+        <span class="k">رمز الحضور</span>
+        <p class="qr-hint">يُمسح هذا الرمز عند باب اللجنة.</p>
+        <p class="payload mono" dir="ltr" data-f="payload"></p>
+      </div>
+    </div>
+  </article>
+</template>
+
+<template id="tpl-missing">
+  <div class="panel panel-warn">
+    <p class="panel-title">لم نجد هذا الرقم</p>
+    <p class="panel-text">تأكد أن الرقم الأكاديمي صحيح ومكوَّن من 7 أرقام، ثم أعد المحاولة.</p>
+    <p class="panel-query">الرقم الذي بحثت عنه <span class="mono strong" dir="ltr" data-f="query"></span></p>
+  </div>
+</template>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/qrcode.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
